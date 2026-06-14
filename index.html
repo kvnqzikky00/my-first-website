@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .fact-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fact-text {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #444;
+            font-style: italic;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .counter {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Random Facts</h1>
+        <div class="fact-box">
+            <div class="fact-text" id="fact">Click the button to discover a fascinating fact!</div>
+        </div>
+        <button onclick="displayRandomFact()">Get New Fact</button>
+        <div class="counter">
+            <span id="counter">Fact 0 of <span id="total">23</span></span>
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still edible.",
+            "A group of flamingos is called a 'flamboyance'.",
+            "Octopuses have three hearts: two pump blood to the gills, while the third pumps it to the rest of the body.",
+            "Bananas are berries, but strawberries aren't technically berries.",
+            "The Eiffel Tower can be 15 cm taller in summer due to thermal expansion of the iron.",
+            "A single bolt of lightning contains enough energy to toast 100,000 slices of bread.",
+            "Cleopatra lived closer to the moon landing than to the construction of the Great Pyramid.",
+            "Wombats produce cube-shaped poop.",
+            "The fingerprints of koalas are so similar to humans that they could confuse crime scene investigators.",
+            "Sharks have been around longer than dinosaurs—they've existed for over 450 million years.",
+            "A group of crows is called a 'murder'.",
+            "Butterflies taste with their feet to find out whether the plant they sit on is good to lay eggs on.",
+            "The shortest war in history was between Britain and Zanzibar on August 27, 1896. It lasted only 38 to 45 minutes.",
+            "Tardigrades (water bears) can survive in the vacuum of space and can live for up to 30 years without food or water.",
+            "A day on Venus is longer than a year on Venus.",
+            "Honey is the only food that can last forever without spoiling.",
+            "The Great Wall of China isn't visible from space with the naked eye, contrary to popular belief.",
+            "Cats have a specialized collarbone that allows them to squeeze through tight spaces.",
+            "A cockroach can survive for a week without its head.",
+            "Polar bears' skin is actually black under their white fur.",
+            "The smell of freshly cut grass is actually a chemical plant defense mechanism.",
+            "Dolphins sleep with only one eye open.",
+            "A group of pandas is called an 'embarrassment'."
+        ];
+
+        let currentFactIndex = 0;
+
+        function displayRandomFact() {
+            currentFactIndex = Math.floor(Math.random() * facts.length);
+            document.getElementById('fact').textContent = facts[currentFactIndex];
+            document.getElementById('counter').textContent = `Fact ${currentFactIndex + 1} of `;
+        }
+
+        // Display the first fact on page load
+        window.onload = function() {
+            displayRandomFact();
+        };
+    </script>
+</body>
+</html>
